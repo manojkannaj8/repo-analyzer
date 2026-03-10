@@ -1,0 +1,190 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-navy-bg: #0a0e1a;
+  --color-cyan-accent: #00d9ff;
+  --color-green-accent: #39ff14;
+  --font-family-sans: 'Syne', sans-serif;
+  --font-family-mono: 'JetBrains Mono', monospace;
+}
+
+
+@layer base {
+  body {
+    @apply bg-navy-bg text-gray-200 font-sans antialiased overflow-x-hidden;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-navy-bg border-l border-cyan-accent/20;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-cyan-accent/30 rounded-full;
+  }
+}
+
+@layer utilities {
+  .bg-dot-grid {
+    background-image: radial-gradient(rgba(0, 217, 255, 0.15) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  .glass-card-hover {
+    transition: all 0.3s ease;
+  }
+
+  .glass-card-hover:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(0, 217, 255, 0.5);
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.2);
+  }
+
+  .terminal-text {
+    font-family: 'JetBrains Mono', monospace;
+    color: #00d9ff;
+  }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.5s ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes grid {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-20px); }
+}
+
+.animate-grid {
+  animation: grid 15s linear infinite;
+}
+
+/* Animated Background Shapes */
+.shape-scene {
+  perspective: 1000px;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.shape-wrapper {
+  position: absolute;
+  bottom: -20vh;
+  animation: floatUpWrapper var(--duration) linear var(--delay) infinite;
+  transform-style: preserve-3d;
+}
+
+@keyframes floatUpWrapper {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-140vh); }
+}
+
+.shape-cube {
+  width: var(--size);
+  height: var(--size);
+  position: relative;
+  transform-style: preserve-3d;
+  animation: shapeRotate var(--rot-duration) linear infinite;
+}
+
+.shape-cube .cube-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 2px solid rgba(0, 217, 255, 0.4);
+  background: rgba(0, 217, 255, 0.05);
+  box-shadow: 0 0 15px rgba(0, 217, 255, 0.2), inset 0 0 15px rgba(0, 217, 255, 0.2);
+}
+
+.shape-cube .cube-face:nth-child(1) { transform: translateZ(calc(var(--size) / 2)); }
+.shape-cube .cube-face:nth-child(2) { transform: rotateY(180deg) translateZ(calc(var(--size) / 2)); }
+.shape-cube .cube-face:nth-child(3) { transform: rotateY(90deg) translateZ(calc(var(--size) / 2)); }
+.shape-cube .cube-face:nth-child(4) { transform: rotateY(-90deg) translateZ(calc(var(--size) / 2)); }
+.shape-cube .cube-face:nth-child(5) { transform: rotateX(90deg) translateZ(calc(var(--size) / 2)); }
+.shape-cube .cube-face:nth-child(6) { transform: rotateX(-90deg) translateZ(calc(var(--size) / 2)); }
+
+.shape-tetra {
+  width: var(--size);
+  height: var(--size);
+  position: relative;
+  transform-style: preserve-3d;
+  animation: shapeRotate var(--rot-duration) linear infinite;
+}
+
+.shape-tetra .tetra-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 2px solid rgba(0, 217, 255, 0.35);
+  background: rgba(0, 217, 255, 0.02);
+  box-shadow: 0 0 10px rgba(0, 217, 255, 0.15), inset 0 0 10px rgba(0, 217, 255, 0.15);
+}
+.shape-tetra .tetra-face:nth-child(1) { transform: rotateX(45deg); }
+.shape-tetra .tetra-face:nth-child(2) { transform: rotateY(45deg); }
+.shape-tetra .tetra-face:nth-child(3) { transform: rotateZ(45deg); }
+
+.shape-orb {
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: radial-gradient(circle at center, rgba(0, 217, 255, 0.25) 0%, rgba(0, 217, 255, 0.05) 50%, transparent 70%);
+  filter: blur(10px);
+  animation: pulseOrb var(--rot-duration) ease-in-out infinite alternate;
+}
+
+@keyframes shapeRotate {
+  0% { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+  100% { transform: rotateX(var(--rx, 360deg)) rotateY(var(--ry, 360deg)) rotateZ(var(--rz, 360deg)); }
+}
+
+@keyframes pulseOrb {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  100% { transform: scale(1.2); opacity: 1; }
+}
+
+.scanline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 15vh;
+  background: linear-gradient(to bottom, transparent, rgba(0, 217, 255, 0.03), transparent);
+  animation: scan 40s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes scan {
+  0% { transform: translateY(-15vh); }
+  100% { transform: translateY(100vh); }
+}
+
+.tab-content-enter {
+  animation: fadeInUp 0.4s ease-out forwards;
+}
